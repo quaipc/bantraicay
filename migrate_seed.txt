@@ -1,0 +1,47 @@
+
+  Dropping all tables  117.43ms DONE
+
+   INFO  Preparing database.  
+
+  Creating migration table  21.14ms DONE
+
+   INFO  Running migrations.  
+
+  0001_01_01_000000_create_users_table  144.33ms DONE
+  0001_01_01_000001_create_cache_table  72.32ms DONE
+  0001_01_01_000002_create_jobs_table  89.57ms DONE
+  2026_03_22_011844_create_mfs_table  9.72ms DONE
+  2026_03_23_000000_create_cars_table  52.39ms DONE
+  2026_03_23_080430_add_image_to_cars_table  0.15ms DONE
+  2026_03_23_081130_rename_make_to_description_in_cars_table  0.17ms DONE
+  2026_03_24_000000_update_cars_table_structure  41.71ms DONE
+
+
+   INFO  Seeding database.  
+
+  Database\Seeders\MfSeeder  RUNNING  
+  Database\Seeders\MfSeeder  5 ms DONE  
+
+  Database\Seeders\CarSeeder  RUNNING  
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[42S22]: Column not found: 1054 Unknown column 'make' in 'field list' (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: dbcar_24cntt1a, SQL: insert into `cars` (`make`, `model`, `produced_on`, `mf_id`, `updated_at`, `created_at`) values (MITSUBISHI, Model-96kl, 2004-09-04 00:00:00, 2, 2026-03-25 02:32:09, 2026-03-25 02:32:09))
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834▕             $exceptionType = $this->isUniqueConstraintError($e)
+    835▕                 ? UniqueConstraintViolationException::class
+    836▕                 : QueryException::class;
+    837▕ 
+  ➜ 838▕             throw new $exceptionType(
+    839▕                 $this->getNameWithReadWriteType(),
+    840▕                 $query,
+    841▕                 $this->prepareBindings($bindings),
+    842▕                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:47
+      PDOException::("SQLSTATE[42S22]: Column not found: 1054 Unknown column 'make' in 'field list'")
+
+  2   vendor\laravel\framework\src\Illuminate\Database\MySqlConnection.php:47
+      PDO::prepare("insert into `cars` (`make`, `model`, `produced_on`, `mf_id`, `updated_at`, `created_at`) values (?, ?, ?, ?, ?, ?)")
+
